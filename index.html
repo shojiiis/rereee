@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Sayo, Reya</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(rgba(18, 18, 20, 0.8), rgba(15, 11, 30, 0.88)), 
+                        url('https://res.cloudinary.com/dmo7b8v8o/image/upload/v1717711400/photo_2025-09-15_19-57-21.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #e4e4e7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.8;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background-color: rgba(26, 26, 30, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+            position: relative;
+            z-index: 10;
+            border: 1px solid rgba(192, 132, 252, 0.25);
+        }
+        
+        .witty-banner {
+            background-color: rgba(46, 16, 101, 0.7);
+            border: 1px dashed #c084fc;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-size: 0.9rem;
+            color: #e9d5ff;
+            text-align: center;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.8; }
+            50% { opacity: 1; }
+            100% { opacity: 0.8; }
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            color: #c084fc;
+            margin-bottom: 5px;
+            text-align: center;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 10px rgba(192, 132, 252, 0.4);
+        }
+        
+        .subtitle {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #a1a1aa;
+            margin-bottom: 25px;
+        }
+
+        .image-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            max-height: 400px;
+            border-radius: 12px;
+            border: 2px solid #c084fc;
+            box-shadow: 0 4px 20px rgba(192, 132, 252, 0.3);
+        }
+
+        p {
+            font-size: 1.05rem;
+            margin-bottom: 24px;
+            text-align: justify;
+            color: #e4e4e7;
+        }
+        
+        /* Interactive Compliment Slap-O-Meter */
+        .interactive-card {
+            background: rgba(36, 20, 66, 0.6);
+            border: 1px solid #6b21a8;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 10px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(4px);
+        }
+        .interactive-card h3 {
+            color: #e9d5ff;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+        .reason-text {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #f472b6;
+            min-height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        .witty-btn {
+            background-color: #c084fc;
+            color: #121214;
+            border: none;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .witty-btn:hover {
+            background-color: #a855f7;
+            transform: scale(1.05);
+        }
+
+        /* Flappy Game Section */
+        .game-section {
+            background-color: rgba(21, 21, 24, 0.85);
+            border: 1px solid rgba(192, 132, 252, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .game-section h2 {
+            font-size: 1.2rem;
+            color: #c084fc;
+            margin-bottom: 5px;
+        }
+        .game-desc {
+            font-size: 0.8rem;
+            color: #a1a1aa;
+            margin-bottom: 15px;
+        }
+
+        .mugshot-container {
+            margin-bottom: 15px;
+        }
+        .mugshot-container img {
+            width: 140px;
+            height: auto;
+            border-radius: 8px;
+            border: 1px solid #3f3f46;
+        }
+
+        #game-canvas-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            background-color: #1e1e24;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #3f3f46;
+            cursor: pointer;
+        }
+        #player-bubu {
+            position: absolute;
+            left: 50px;
+            top: 120px;
+            font-size: 2.2rem;
+            user-select: none;
+            z-index: 15;
+        }
+        .pipe {
+            position: absolute;
+            width: 50px;
+            background: linear-gradient(to right, #6b21a8, #c084fc);
+            border: 1px solid #e9d5ff;
+            border-radius: 4px;
+            z-index: 12;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        #game-over-screen {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 20;
+        }
+
+        .score-board {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 12px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: #e4e4e7;
+            padding: 0 5px;
+        }
+
+        /* Funny Proposal Interactivity Box */
+        .forgive-box {
+            background: rgba(24, 24, 27, 0.9);
+            border: 2px solid #c084fc;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            margin-top: 35px;
+            position: relative;
+            min-height: 150px;
+        }
+        .forgive-title {
+            font-size: 1.2rem;
+            color: #e9d5ff;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        .btn-wrap {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            align-items: center;
+            position: relative;
+            height: 50px;
+        }
+        #btn-no {
+            position: absolute;
+            transition: all 0.15s ease;
+            background-color: #ef4444;
+            color: white;
+            z-index: 100;
+        }
+        #btn-yes {
+            background-color: #22c55e;
+            color: #121214;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 30px;
+            margin-bottom: 30px;
+        }
+        .stat-box {
+            background-color: rgba(39, 39, 42, 0.7);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(63, 63, 70, 0.5);
+        }
+        .stat-val {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #c084fc;
+        }
+        .stat-lbl {
+            font-size: 0.8rem;
+            color: #a1a1aa;
+        }
+
+        .music-container {
+            margin-top: 35px;
+            margin-bottom: 25px;
+            text-align: center;
+            background-color: rgba(33, 33, 36, 0.8);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(46, 46, 51, 0.5);
+        }
+        .music-title {
+            font-size: 0.9rem;
+            color: #c084fc;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        
+        .footer-message {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #27272a;
+            text-align: center;
+            font-size: 1.2rem;
+            color: #c084fc;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+        
+        .flower {
+            position: fixed;
+            top: -50px;
+            z-index: 1;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="witty-banner">
+            ⚠️ <strong>CRITICAL SYSTEM WARNING:</strong> Bawal mag-skip ng talata. Paki-play ang kanta sa baba para sa 100% emotional damage effectiveness!
+        </div>
+
+        <h1>Para Sayo, Reya</h1>
+        <div class="subtitle">Version 5.0 (Maximum Kakiligan & Anti-Boredom Fix)</div>
+        
+        <div class="image-container">
+            <img src="https://res.cloudinary.com/dmo7b8v8o/image/upload/v1717711400/DSCN3338.jpg" alt="Reya">
+        </div>
+        
+        <p>Reya, alam mo, napapaisip talaga ako sa lahat ng pinagdaanan natin simula umpisa hanggang sa umabot tayo sa ganito. Kahit nag break tayo at nagka mali mali ang mga bagay bagay, grabe lang yung realization ko nung magkalayo tayo. Mas lalo lang kitang minamahal bawat araw na lumilipas. Doon ko talaga napatunayan sa sarili ko, as in zero doubt, na ikaw lang talaga yung gusto kong makasama habang buhay at walang makakapagbago nun. Hirap i explain sa words kung gaano ka kahalaga sa akin kasi ang lalim na ng pinagsamahan natin, pero ramdam ng puso ko na sayo lang ako sasaya nang ganito. Ikaw pa rin yung safe place ko, yung laging nagpapasaya sa akin kahit sa mga pinaka random na bagay, at yung tao na hindi kailanman nawawala sa isip ko. Lahat ng small details sayo, yung ngiti mo, yung tawa mo, yung mga lambing mo, at kung paano mo ako alagaan dati, sobrang tine treasure ko lahat yun at hinahanap hanap ko araw araw. Pag gabi, bago ako matulog, ikaw pa rin talaga yung huling naiisip ko, at paggising ko, ikaw agad yung gusto kong kausap. Sobrang nangungulila ako sa presensya mo, at walang araw na hindi ko ipinagpapasalamat na dumating ka sa buhay ko. Tuwing nakakarinig ako ng mga paborito nating kanta o tuwing may nakikita akong mga bagay na alam kong magugustuhan mo, ikaw agad ang unang pumapasok sa utak ko. Sobrang iba talaga kapag ikaw ang kasama ko, walang makakapantay sa pakiramdam na safe at kumpleto ako tuwing andyan ka.</p>
+        
+        <!-- Interactive Compliment Gauge -->
+        <div class="interactive-card">
+            <h3>Bakit kita pipiliin araw-araw? (Slap to Generate)</h3>
+            <div id="reason-box" class="reason-text">Pindutin mo yung kulay violet na button sa baba dali...</div>
+            <button class="witty-btn" onclick="generateReason()">Heto ang dahilan! ✨</button>
+        </div>
+
+        <p>Alam ko rin na hindi pa tayo mayaman sa ngayon. Pasensya na talaga kung minsan ikaw muna yung nag e effort at nagsho shoulder ng money madalas kapag lumalabas tayo o may kailangan. Alam kong hindi madali yun at nakakahiya man sa part ko minsan, pero sobrang salamat sa pag unawa mo dun at wag ka mag alala, babawi talaga ako sayo, bubu. Pangako yan. Ikaw yung kasama ko ngayong wala pa ako, kaya sisiguraduhin ko na syempre, ikaw pa rin ang kasama ko kapag meron na at kapag naka angat na ako sa buhay. Hinding hindi ko makakalimutan kung sino yung nandoon para sa akin nung nagsisimula pa lang ako. Yung tiwala mo sa akin kahit sa mga panahong walang wala ako at kahit nung mismong sarili ko hindi ko na mapagkatiwalaan, yun yung pinakamalaking inspirasyon ko para magsumikap araw araw. Lahat ng sakripisyo mo ngayon, isusulat ko yan sa utak ko para pagdating ng araw na kaya ko nang ibigay lahat sayo, triple o higit pa ang ibabalik kong ginhawa at saya para sayo.</p>
+        
+        <!-- Dudu and Bubu Flappy Game Section -->
+        <div class="game-section">
+            <h2>🎮 Bubu's Flappy Love Adventure</h2>
+            <div class="game-desc">I-click o i-tap ang box para patalunin si Bubu (🐼) at iwasan ang mga harang ni Dudu (🐻)!</div>
+            
+            <div class="mugshot-container">
+                <img src="https://res.cloudinary.com/dmo7b8v8o/image/upload/v1717711400/image_f2b33e.png" alt="Dudu and Bubu">
+            </div>
+
+            <div id="game-canvas-container" onclick="playerJump(event)">
+                <div id="player-bubu">🐼</div>
+                <div id="game-over-screen">
+                    <p id="game-prompt-text" style="font-size: 1.2rem; font-weight: bold; color: #c084fc; margin-bottom: 12px;">Pindutin para Simulan ang Laro!</p>
+                    <button class="witty-btn" style="padding: 8px 16px;">Play 🕹️</button>
+                </div>
+            </div>
+            <div class="score-board">
+                <div>Score: <span id="score-val">0</span></div>
+                <div>Top Score: <span id="high-score-val">0</span></div>
+            </div>
+        </div>
+
+        <p>Alam kong hindi ako perpekto at alam kong sobrang hirap ko rin intindihin minsan. May mga times na magulo ako kausap, may topak, o kaya naman bubu naughtyy na kung ano ano ang nagagawa. Alam ko rin na may mga naging pagkukulang at pagkakamali ako kaya tayo umabot sa point na nagkahiwalay tayo, at hindi ko yun itatanggi. Nasaktan kita, at yun yung bagay na pinagsisisihan ko araw araw. Pero sana bigyan mo pa ako ng pagkakataon na maipakita sayo na natututo ako sa mga mali ko. Hindi lang ito basta salita lang ngayon, kundi gagawin ko talaga sa gawa. Sana lagi mong tatandaan na kahit anong mangyari at kahit gaano pa kahirap ang sitwasyon, sayong sayo lang ang puso ko at handa akong magbago, mag effort, at maging mas mabuting lalaki para sayo dahil karapat dapat kang alagaan nang tama. Walang ibang babae ang makakakuha ng atensyon ko kasi sayo lang ako nakatitig at sayo lang ako sasaya. Uulitin ko ulit lahat para sayo, patutunayan ko ulit sayo araw araw na seryoso ako. Handa akong itama lahat ng mali sa nakaraan natin para lang maging maayos tayo ulit ngayon.</p>
+        
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-val">100%</div>
+                <div class="stat-lbl">Seryoso sayo</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-val">∞</div>
+                <div class="stat-lbl">Gusto kang makasama</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-val">999+</div>
+                <div class="stat-lbl">Iniisip ka araw-araw</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-val">0%</div>
+                <div class="stat-lbl">Chance na bitawan ka uli</div>
+            </div>
+        </div>
+
+        <div class="music-container">
+            <div class="music-title">🎵 Soundtrack ng Puso Ko (Munimuni)</div>
+            <iframe width="100%" height="180" style="border-radius:12px;" src="https://www.youtube.com/embed/vvFSVIy1Nqs" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+
+        <!-- Funny Interactive Forgiveness Block -->
+        <div class="forgive-box">
+            <div id="forgive-title-text" class="forgive-title">Bati na tayo, my bubuuu? 👉👈</div>
+            <div class="btn-wrap">
+                <button id="btn-yes" class="witty-btn" onclick="acceptProposal()">Yes, bati na! 😍</button>
+                <button id="btn-no" class="witty-btn" onmouseover="dodgeButton()" onclick="dodgeButton()">Hindi pwedee 😜</button>
+            </div>
+        </div>
+
+        <div class="footer-message">
+            sorry my bubuuu i love youuu
+        </div>
+    </div>
+
+    <script>
+        // Background Rain Elements
+        const violetFlowers = ['🪻', '🟪', '💜', '🌸', '💐', '✨']; 
+        function createFlower() {
+            const flower = document.createElement('div');
+            flower.classList.add('flower');
+            flower.innerText = violetFlowers[Math.floor(Math.random() * violetFlowers.length)];
+            flower.style.left = Math.random() * 100 + 'vw';
+            flower.style.fontSize = Math.random() * 20 + 15 + 'px';
+            const duration = Math.random() * 4 + 3;
+            flower.style.animationDuration = duration + 's';
+            if (Math.random() > 0.6) flower.style.filter = 'blur(1px)';
+            document.body.appendChild(flower);
+            setTimeout(() => { flower.remove(); }, duration * 1000);
+        }
+        setInterval(createFlower, 300);
+
+        // Dynamic Text Database
+        const reasons = [
+            "Kasi ikaw lang ang kaisa-isang safe place ko sa magulong mundo na 'to.",
+            "Kasi kahit gaano kalaki ang topak mo, mas malaki pa rin yung pagmamahal ko sayo.",
+            "Dahil sa lahat ng tawa at ngiti sa mundo, yung sayo lang ang gustong-gusto kong marinig habang buhay.",
+            "Kasi pinatunayan mo sa akin na andyan ka at naniwala ka sa akin kahit nung walang-wala pa ako.",
+            "Dahil bawat detalye sayo—mula sa pangungulit hanggang sa lambing mo—hinahanap-hanap ko araw-araw.",
+            "Kasi ikaw lang talaga yung babaeng nagpapasaya sa akin sa pinaka-random at simpleng paraan."
+        ];
+        function generateReason() {
+            const box = document.getElementById('reason-box');
+            const randomReason = reasons[Math.floor(Math.random() * reasons.length)];
+            box.innerText = randomReason;
+        }
+
+        // Funny Dodge Button Logic
+        function dodgeButton() {
+            const noBtn = document.getElementById('btn-no');
+            const containerWidth = 200; 
+            const containerHeight = 60; 
+            
+            // Generate coordinates away from standard track padding layout
+            const randomX = (Math.random() - 0.5) * containerWidth;
+            const randomY = (Math.random() - 0.5) * containerHeight;
+            
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        }
+
+        function acceptProposal() {
+            const titleBox = document.getElementById('forgive-title-text');
+            titleBox.innerText = "YAYYY! I LOVE YOU SO MUCH MY BUBUUU! 🎉💖";
+            titleBox.style.color = "#f472b6";
+            
+            // Hide the elusive no button permanently
+            document.getElementById('btn-no').style.display = 'none';
+            
+            // Burst multiple massive decorative particles instantly
+            for (let i = 0; i < 40; i++) {
+                setTimeout(() => {
+                    const party = document.createElement('div');
+                    party.classList.add('flower');
+                    party.innerText = ['💝', '💜', '🌸', '✨', '🔥'][Math.floor(Math.random() * 5)];
+                    party.style.left = Math.random() * 100 + 'vw';
+                    party.style.fontSize = Math.random() * 30 + 20 + 'px';
+                    party.style.animationDuration = '2s';
+                    document.body.appendChild(party);
+                    setTimeout(() => party.remove(), 2000);
+                }, i * 50);
+            }
+        }
+
+        // Flappy Game Core Code Block
+        const container = document.getElementById('game-canvas-container');
+        const bubu = document.getElementById('player-bubu');
+        const gameOverScreen = document.getElementById('game-over-screen');
+        const scoreVal = document.getElementById('score-val');
+        const highScoreVal = document.getElementById('high-score-val');
+
+        let gameRunning = false;
+        let bubuY = 120;
+        let velocity = 0;
+        let gravity = 0.25;
+        let score = 0;
+        let highScore = 0;
+        let pipes = [];
+        let gameLoopInterval, pipeSpawnInterval;
+
+        function startGame() {
+            bubuY = 120;
+            velocity = 0;
+            score = 0;
+            scoreVal.innerText = score;
+            
+            document.querySelectorAll('.pipe').forEach(p => p.remove());
+            pipes = [];
+
+            gameOverScreen.style.display = 'none';
+            gameRunning = true;
+
+            gameLoopInterval = setInterval(updateGame, 20);
+            pipeSpawnInterval = setInterval(spawnPipe, 1800);
+        }
+
+        function playerJump(event) {
+            event.stopPropagation();
+            if (!gameRunning) {
+                startGame();
+                return;
+            }
+            velocity = -5.5; 
+        }
+
+        function spawnPipe() {
+            const gap = 110; 
+            const minHeight = 30;
+            const maxHeight = 300 - gap - minHeight;
+            const topHeight = Math.floor(Math.random() * (maxHeight - minHeight + 1)) + minHeight;
+            const bottomHeight = 300 - gap - topHeight;
+
+            const topPipe = document.createElement('div');
+            topPipe.classList.add('pipe');
+            topPipe.style.height = topHeight + 'px';
+            topPipe.style.top = '0px';
+            topPipe.style.right = '-50px';
+            topPipe.innerText = '🐻';
+            container.appendChild(topPipe);
+
+            const bottomPipe = document.createElement('div');
+            bottomPipe.classList.add('pipe');
+            bottomPipe.style.height = bottomHeight + 'px';
+            bottomPipe.style.bottom = '0px';
+            bottomPipe.style.right = '-50px';
+            bottomPipe.innerText = '💜';
+            container.appendChild(bottomPipe);
+
+            pipes.push({
+                x: container.clientWidth,
+                topPipe: topPipe,
+                bottomPipe: bottomPipe,
+                passed: false
+            });
+        }
+
+        function updateGame() {
+            velocity += gravity;
+            bubuY += velocity;
+            bubu.style.top = bubuY + 'px';
+
+            if (velocity < 0) {
+                bubu.style.transform = 'rotate(-15deg)';
+            } else {
+                bubu.style.transform = 'rotate(15deg)';
+            }
+
+            if (bubuY < 0 || bubuY > 265) {
+                endGame();
+                return;
+            }
+
+            for (let i = pipes.length - 1; i >= 0; i--) {
+                let p = pipes[i];
+                p.x -= 2.5; 
+
+                p.topPipe.style.left = p.x + 'px';
+                p.bottomPipe.style.left = p.x + 'px';
+
+                let bubuRect = { left: 50, right: 85, top: bubuY, bottom: bubuY + 35 };
+                let pipeWidth = 50;
+                let topPipeHeight = parseInt(p.topPipe.style.height);
+
+                if (p.x < bubuRect.right && p.x + pipeWidth > bubuRect.left) {
+                    if (bubuRect.top < topPipeHeight || bubuRect.bottom > (300 - parseInt(p.bottomPipe.style.height))) {
+                        endGame();
+                        return;
+                    }
+                }
+
+                if (!p.passed && p.x + pipeWidth < 50) {
+                    p.passed = true;
+                    score++;
+                    scoreVal.innerText = score;
+                    if (score > highScore) {
+                        highScore = score;
+                        highScoreVal.innerText = highScore;
+                    }
+                }
+
+                if (p.x < -60) {
+                    p.topPipe.remove();
+                    p.bottomPipe.remove();
+                    pipes.splice(i, 1);
+                }
+            }
+        }
+
+        function endGame() {
+            gameRunning = false;
+            clearInterval(gameLoopInterval);
+            clearInterval(pipeSpawnInterval);
+            
+            gameOverScreen.innerHTML = `<p style="font-size: 1.5rem; font-weight: bold; color: #ef4444; margin-bottom: 5px;">Game Over! 💔</p>
+                                        <p style="font-size: 1rem; color: #e4e4e7; margin-bottom: 12px;">Score mo: ${score} (Bawi uli, bubu!)</p>
+                                        <button class="witty-btn" style="padding: 6px 14px;">Laro Ulit 🔁</button>`;
+            gameOverScreen.style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
