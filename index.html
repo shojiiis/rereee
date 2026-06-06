@@ -13,7 +13,7 @@
         
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background: linear-gradient(rgba(18, 18, 20, 0.8), rgba(15, 11, 30, 0.88)), 
+            background: linear-gradient(rgba(18, 18, 20, 0.85), rgba(15, 11, 30, 0.9)), 
                         url('https://res.cloudinary.com/dmo7b8v8o/image/upload/v1717711400/photo_2025-09-15_19-57-21.jpg');
             background-size: cover;
             background-position: center;
@@ -25,15 +25,124 @@
             align-items: center;
             min-height: 100vh;
             padding: 20px;
-            line-height: 1.8;
             overflow-x: hidden;
             position: relative;
         }
 
+        /* ENVELOPE SCREEN WRAPPER */
+        #envelope-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, #110724, #090514);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: 280px;
+            height: 180px;
+            background-color: #3b0764;
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            transition: transform 0.3s ease;
+        }
+        .envelope-wrapper:hover {
+            transform: scale(1.03);
+        }
+
+        /* Envelope Triangle Flap */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 140px solid transparent;
+            border-right: 140px solid transparent;
+            border-top: 100px solid #581c87;
+            transform-origin: top;
+            transition: transform 0.4s ease-in-out;
+            z-index: 3;
+        }
+
+        /* Inside Letter Peek */
+        .envelope-letter-peek {
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            width: 240px;
+            height: 150px;
+            background-color: #e4e4e7;
+            border-radius: 4px;
+            z-index: 1;
+            transition: transform 0.4s ease-in-out;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #121214;
+            font-weight: bold;
+            font-size: 0.9rem;
+            padding: 10px;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        /* Front covers of envelope grid packaging */
+        .envelope-front {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 140px solid #2e0854;
+            border-right: 140px solid #2e0854;
+            border-top: 90px solid transparent;
+            border-bottom: 90px solid #2e0854;
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+            z-index: 4;
+        }
+
+        .envelope-text {
+            margin-top: 25px;
+            font-size: 1.05rem;
+            color: #c084fc;
+            font-weight: 600;
+            text-align: center;
+            animation: bounce 2s infinite;
+            max-width: 80%;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* Open State Animations */
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+        .envelope-wrapper.open .envelope-letter-peek {
+            transform: translateY(-50px);
+            z-index: 2;
+        }
+
+        /* MAIN SULAT DASHBOARD CONTAINER (HIDDEN INITIALLY) */
         .container {
             max-width: 600px;
             width: 100%;
-            background-color: rgba(26, 26, 30, 0.88);
+            background-color: rgba(26, 26, 30, 0.9);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             padding: 40px 30px;
@@ -42,6 +151,10 @@
             position: relative;
             z-index: 10;
             border: 1px solid rgba(192, 132, 252, 0.25);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease 0.4s, transform 0.8s ease 0.4s;
+            display: none; /* Controlled by display toggle logic */
         }
         
         .witty-banner {
@@ -53,13 +166,6 @@
             font-size: 0.9rem;
             color: #e9d5ff;
             text-align: center;
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0% { opacity: 0.8; }
-            50% { opacity: 1; }
-            100% { opacity: 0.8; }
         }
 
         h1 {
@@ -97,9 +203,9 @@
             margin-bottom: 24px;
             text-align: justify;
             color: #e4e4e7;
+            line-height: 1.8;
         }
         
-        /* Interactive Compliment Slap-O-Meter */
         .interactive-card {
             background: rgba(36, 20, 66, 0.6);
             border: 1px solid #6b21a8;
@@ -108,7 +214,6 @@
             text-align: center;
             margin-top: 10px;
             margin-bottom: 30px;
-            backdrop-filter: blur(4px);
         }
         .interactive-card h3 {
             color: #e9d5ff;
@@ -142,7 +247,7 @@
             transform: scale(1.05);
         }
 
-        /* Flappy Game Section */
+        /* Puzzle Game Container Layout */
         .game-section {
             background-color: rgba(21, 21, 24, 0.85);
             border: 1px solid rgba(192, 132, 252, 0.3);
@@ -161,69 +266,53 @@
             color: #a1a1aa;
             margin-bottom: 15px;
         }
-
-        .mugshot-container {
-            margin-bottom: 15px;
-        }
-        .mugshot-container img {
-            width: 140px;
-            height: auto;
+        
+        .puzzle-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+            max-width: 300px;
+            margin: 0 auto;
+            background-color: #27272a;
+            padding: 5px;
             border-radius: 8px;
-            border: 1px solid #3f3f46;
+            border: 2px solid #3f3f46;
         }
-
-        #game-canvas-container {
-            position: relative;
-            width: 100%;
-            height: 300px;
+        .puzzle-piece {
+            aspect-ratio: 1;
             background-color: #1e1e24;
-            border-radius: 8px;
-            overflow: hidden;
-            border: 1px solid #3f3f46;
-            cursor: pointer;
-        }
-        #player-bubu {
-            position: absolute;
-            left: 50px;
-            top: 120px;
-            font-size: 2.2rem;
-            user-select: none;
-            z-index: 15;
-        }
-        .pipe {
-            position: absolute;
-            width: 50px;
-            background: linear-gradient(to right, #6b21a8, #c084fc);
-            border: 1px solid #e9d5ff;
+            border: 1px solid #52525b;
             border-radius: 4px;
-            z-index: 12;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.2rem;
+            cursor: pointer;
+            user-select: none;
         }
-        #game-over-screen {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background-color: rgba(0,0,0,0.8);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            z-index: 20;
+        .puzzle-piece canvas {
+            width: 100%;
+            height: 100%;
+            border-radius: 2px;
+            display: block;
         }
-
-        .score-board {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 12px;
+        .puzzle-piece.empty {
+            background-color: #121214;
+            border: 1px dashed #3f3f46;
+            cursor: default;
+        }
+        .puzzle-piece.empty canvas {
+            display: none;
+        }
+        
+        .game-status {
+            margin-top: 15px;
             font-size: 0.95rem;
             font-weight: bold;
-            color: #e4e4e7;
-            padding: 0 5px;
+            color: #22c55e;
+            min-height: 25px;
         }
 
-        /* Funny Proposal Interactivity Box */
+        /* Proposal Interactivity Box */
         .forgive-box {
             background: rgba(24, 24, 27, 0.9);
             border: 2px solid #c084fc;
@@ -328,21 +417,33 @@
 </head>
 <body>
 
-    <div class="container">
+    <!-- ENVELOPE OPENING INITIAL GATEWAY SCREEN -->
+    <div id="envelope-screen">
+        <div class="envelope-wrapper" id="envelope-main" onclick="openEnvelopeAnimate()">
+            <div class="envelope-flap"></div>
+            <div class="envelope-letter-peek">
+                💌 Pindutin mo para buksan ang sulat, Bubu...
+            </div>
+            <div class="envelope-front"></div>
+        </div>
+        <div class="envelope-text">May digital envelope ka galing sa paborito mong topak. Buksan mo dali! 👉👈</div>
+    </div>
+
+    <!-- MAIN LETTER CONTAINER (FADES IN AFTER ENVELOPE) -->
+    <div class="container" id="letter-content">
         <div class="witty-banner">
             ⚠️ <strong>CRITICAL SYSTEM WARNING:</strong> Bawal mag-skip ng talata. Paki-play ang kanta sa baba para sa 100% emotional damage effectiveness!
         </div>
 
         <h1>Para Sayo, Reya</h1>
-        <div class="subtitle">Version 5.0 (Maximum Kakiligan & Anti-Boredom Fix)</div>
+        <div class="subtitle">Version 7.0 (Secret Envelope Transition Edition)</div>
         
         <div class="image-container">
             <img src="https://res.cloudinary.com/dmo7b8v8o/image/upload/v1717711400/DSCN3338.jpg" alt="Reya">
         </div>
         
-        <p>Reya, alam mo, napapaisip talaga ako sa lahat ng pinagdaanan natin simula umpisa hanggang sa umabot tayo sa ganito. Kahit nag break tayo at nagka mali mali ang mga bagay bagay, grabe lang yung realization ko nung magkalayo tayo. Mas lalo lang kitang minamahal bawat araw na lumilipas. Doon ko talaga napatunayan sa sarili ko, as in zero doubt, na ikaw lang talaga yung gusto kong makasama habang buhay at walang makakapagbago nun. Hirap i explain sa words kung gaano ka kahalaga sa akin kasi ang lalim na ng pinagsamahan natin, pero ramdam ng puso ko na sayo lang ako sasaya nang ganito. Ikaw pa rin yung safe place ko, yung laging nagpapasaya sa akin kahit sa mga pinaka random na bagay, at yung tao na hindi kailanman nawawala sa isip ko. Lahat ng small details sayo, yung ngiti mo, yung tawa mo, yung mga lambing mo, at kung paano mo ako alagaan dati, sobrang tine treasure ko lahat yun at hinahanap hanap ko araw araw. Pag gabi, bago ako matulog, ikaw pa rin talaga yung huling naiisip ko, at paggising ko, ikaw agad yung gusto kong kausap. Sobrang nangungulila ako sa presensya mo, at walang araw na hindi ko ipinagpapasalamat na dumating ka sa buhay ko. Tuwing nakakarinig ako ng mga paborito nating kanta o tuwing may nakikita akong mga bagay na alam kong magugustuhan mo, ikaw agad ang unang pumapasok sa utak ko. Sobrang iba talaga kapag ikaw ang kasama ko, walang makakapantay sa pakiramdam na safe at kumpleto ako tuwing andyan ka.</p>
+        <p>Reya, alam mo, napapaisip talaga ako sa lahat ng pinagdaanan natin simula umpisa hanggang sa umabot tayo sa ganito. Kahit nag break tayo at nagka mali mali ang mga bagay bagay, grabe lang yung realization ko nung magkalayo tayo. Mas lalo lang kitang minamahal bawat araw na lumilipas. Doon ko talaga napatunayan sa sarili ko, as in zero doubt, na ikaw lang talaga yung gusto kong makasama habang buhay at walang makakapagbago nun. Hirap i explain sa words kung gaano ka kahalaga sa akin kasi ang lalim na ng pinagsamahan natin, pero ramdam ng puso ko na sayo lang ako sasaya nang ganito. Ikaw pa rin yung safe place ko, yung laging nagpapasaya sa index ko kahit sa mga pinaka random na bagay, at yung tao na hindi kailanman nawawala sa isip ko. Lahat ng small details sayo, yung ngiti mo, yung tawa mo, yung mga lambing mo, at kung paano mo ako alagaan dati, sobrang tine treasure ko lahat yun at hinahanap hanap ko araw araw. Pag gabi, bago ako matulog, ikaw pa rin talaga yung huling naiisip ko, at paggising ko, ikaw agad yung gusto kong kausap. Sobrang nangungulila ako sa presensya mo, at walang araw na hindi ko ipinagpapasalamat na dumating ka sa buhay ko. Tuwing nakakarinig ako ng mga paborito nating kanta o tuwing may nakikita akong mga bagay na alam kong magugustuhan mo, ikaw agad ang unang pumapasok sa utak ko. Sobrang iba talaga kapag ikaw ang kasama ko, walang makakapantay sa pakiramdam na safe at kumpleto ako tuwing andyan ka.</p>
         
-        <!-- Interactive Compliment Gauge -->
         <div class="interactive-card">
             <h3>Bakit kita pipiliin araw-araw? (Slap to Generate)</h3>
             <div id="reason-box" class="reason-text">Pindutin mo yung kulay violet na button sa baba dali...</div>
@@ -351,26 +452,13 @@
 
         <p>Alam ko rin na hindi pa tayo mayaman sa ngayon. Pasensya na talaga kung minsan ikaw muna yung nag e effort at nagsho shoulder ng money madalas kapag lumalabas tayo o may kailangan. Alam kong hindi madali yun at nakakahiya man sa part ko minsan, pero sobrang salamat sa pag unawa mo dun at wag ka mag alala, babawi talaga ako sayo, bubu. Pangako yan. Ikaw yung kasama ko ngayong wala pa ako, kaya sisiguraduhin ko na syempre, ikaw pa rin ang kasama ko kapag meron na at kapag naka angat na ako sa buhay. Hinding hindi ko makakalimutan kung sino yung nandoon para sa akin nung nagsisimula pa lang ako. Yung tiwala mo sa akin kahit sa mga panahong walang wala ako at kahit nung mismong sarili ko hindi ko na mapagkatiwalaan, yun yung pinakamalaking inspirasyon ko para magsumikap araw araw. Lahat ng sakripisyo mo ngayon, isusulat ko yan sa utak ko para pagdating ng araw na kaya ko nang ibigay lahat sayo, triple o higit pa ang ibabalik kong ginhawa at saya para sayo.</p>
         
-        <!-- Dudu and Bubu Flappy Game Section -->
         <div class="game-section">
-            <h2>🎮 Bubu's Flappy Love Adventure</h2>
-            <div class="game-desc">I-click o i-tap ang box para patalunin si Bubu (🐼) at iwasan ang mga harang ni Dudu (🐻)!</div>
+            <h2>🧩 Dudu & Bubu: Jigsaw of Love</h2>
+            <div class="game-desc">Ayusin ang nagulong puso nina Dudu (🐻) at Bubu (🐼). I-click ang katabing tile para i-slide ito sa blangkong space!</div>
             
-            <div class="mugshot-container">
-                <img src="https://res.cloudinary.com/dmo7b8v8o/image/upload/v1717711400/image_f2b33e.png" alt="Dudu and Bubu">
-            </div>
-
-            <div id="game-canvas-container" onclick="playerJump(event)">
-                <div id="player-bubu">🐼</div>
-                <div id="game-over-screen">
-                    <p id="game-prompt-text" style="font-size: 1.2rem; font-weight: bold; color: #c084fc; margin-bottom: 12px;">Pindutin para Simulan ang Laro!</p>
-                    <button class="witty-btn" style="padding: 8px 16px;">Play 🕹️</button>
-                </div>
-            </div>
-            <div class="score-board">
-                <div>Score: <span id="score-val">0</span></div>
-                <div>Top Score: <span id="high-score-val">0</span></div>
-            </div>
+            <div class="puzzle-container" id="puzzle-board"></div>
+            <div id="game-message" class="game-status"></div>
+            <button class="witty-btn" style="margin-top: 5px; padding: 6px 12px; font-size: 0.8rem;" onclick="resetPuzzle()">I-shuffle Ulit 🔁</button>
         </div>
 
         <p>Alam kong hindi ako perpekto at alam kong sobrang hirap ko rin intindihin minsan. May mga times na magulo ako kausap, may topak, o kaya naman bubu naughtyy na kung ano ano ang nagagawa. Alam ko rin na may mga naging pagkukulang at pagkakamali ako kaya tayo umabot sa point na nagkahiwalay tayo, at hindi ko yun itatanggi. Nasaktan kita, at yun yung bagay na pinagsisisihan ko araw araw. Pero sana bigyan mo pa ako ng pagkakataon na maipakita sayo na natututo ako sa mga mali ko. Hindi lang ito basta salita lang ngayon, kundi gagawin ko talaga sa gawa. Sana lagi mong tatandaan na kahit anong mangyari at kahit gaano pa kahirap ang sitwasyon, sayong sayo lang ang puso ko at handa akong magbago, mag effort, at maging mas mabuting lalaki para sayo dahil karapat dapat kang alagaan nang tama. Walang ibang babae ang makakakuha ng atensyon ko kasi sayo lang ako nakatitig at sayo lang ako sasaya. Uulitin ko ulit lahat para sayo, patutunayan ko ulit sayo araw araw na seryoso ako. Handa akong itama lahat ng mali sa nakaraan natin para lang maging maayos tayo ulit ngayon.</p>
@@ -399,7 +487,7 @@
             <iframe width="100%" height="180" style="border-radius:12px;" src="https://www.youtube.com/embed/vvFSVIy1Nqs" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
 
-        <!-- Funny Interactive Forgiveness Block -->
+        <!-- Runaway Interaction Forgiveness Box -->
         <div class="forgive-box">
             <div id="forgive-title-text" class="forgive-title">Bati na tayo, my bubuuu? 👉👈</div>
             <div class="btn-wrap">
@@ -414,9 +502,36 @@
     </div>
 
     <script>
-        // Background Rain Elements
+        // Envelope Opening Flow Handler
+        function openEnvelopeAnimate() {
+            const wrapper = document.getElementById('envelope-main');
+            const screen = document.getElementById('envelope-screen');
+            const mainContent = document.getElementById('letter-content');
+            
+            // Add opening styles to layout nodes
+            wrapper.classList.add('open');
+            
+            // Wait for flap animation then slide content upwards smoothly
+            setTimeout(() => {
+                screen.style.opacity = '0';
+                screen.style.transform = 'translateY(-100vh)';
+                
+                // Show core container framework structures
+                mainContent.style.display = 'block';
+                setTimeout(() => {
+                    mainContent.style.opacity = '1';
+                    mainContent.style.transform = 'translateY(0)';
+                }, 50);
+                
+                // Remove envelope elements completely after transition loop completes
+                setTimeout(() => { screen.remove(); }, 800);
+            }, 1200);
+        }
+
+        // Falling Flowers Background
         const violetFlowers = ['🪻', '🟪', '💜', '🌸', '💐', '✨']; 
         function createFlower() {
+            if (!document.getElementById('letter-content') || document.getElementById('letter-content').style.display === 'none') return;
             const flower = document.createElement('div');
             flower.classList.add('flower');
             flower.innerText = violetFlowers[Math.floor(Math.random() * violetFlowers.length)];
@@ -430,31 +545,25 @@
         }
         setInterval(createFlower, 300);
 
-        // Dynamic Text Database
+        // Reasons Database
         const reasons = [
-            "Kasi ikaw lang ang kaisa-isang safe place ko sa magulong mundo na 'to.",
-            "Kasi kahit gaano kalaki ang topak mo, mas malaki pa rin yung pagmamahal ko sayo.",
-            "Dahil sa lahat ng tawa at ngiti sa mundo, yung sayo lang ang gustong-gusto kong marinig habang buhay.",
-            "Kasi pinatunayan mo sa akin na andyan ka at naniwala ka sa akin kahit nung walang-wala pa ako.",
-            "Dahil bawat detalye sayo—mula sa pangungulit hanggang sa lambing mo—hinahanap-hanap ko araw-araw.",
-            "Kasi ikaw lang talaga yung babaeng nagpapasaya sa akin sa pinaka-random at simpleng paraan."
+            "Kasi ikaw yung nag-iisang safe place ko sa magulong mundo na 'to.",
+            "Dahil kahit may topak ako minsan, ikaw lang ang nakakaintindi sa akin.",
+            "Kasi sa lahat ng ngiti sa mundo, yung ngiti mo lang ang kumukumpleto sa araw ko.",
+            "Dahil tine-treasure ko lahat ng small details sayo, mula sa tawa mo hanggang sa lambing mo.",
+            "Kasi pinatunayan mo sa akin na sasamahan mo ako kahit nung walang-wala pa ako.",
+            "Dahil bago ako matulog at pagkagising ko, ikaw agad ang huling at unang naiisip ko."
         ];
         function generateReason() {
             const box = document.getElementById('reason-box');
-            const randomReason = reasons[Math.floor(Math.random() * reasons.length)];
-            box.innerText = randomReason;
+            box.innerText = reasons[Math.floor(Math.random() * reasons.length)];
         }
 
-        // Funny Dodge Button Logic
+        // Runaway Button Tracking Script
         function dodgeButton() {
             const noBtn = document.getElementById('btn-no');
-            const containerWidth = 200; 
-            const containerHeight = 60; 
-            
-            // Generate coordinates away from standard track padding layout
-            const randomX = (Math.random() - 0.5) * containerWidth;
-            const randomY = (Math.random() - 0.5) * containerHeight;
-            
+            const randomX = (Math.random() - 0.5) * 200;
+            const randomY = (Math.random() - 0.5) * 60;
             noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
         }
 
@@ -462,16 +571,12 @@
             const titleBox = document.getElementById('forgive-title-text');
             titleBox.innerText = "YAYYY! I LOVE YOU SO MUCH MY BUBUUU! 🎉💖";
             titleBox.style.color = "#f472b6";
-            
-            // Hide the elusive no button permanently
             document.getElementById('btn-no').style.display = 'none';
-            
-            // Burst multiple massive decorative particles instantly
             for (let i = 0; i < 40; i++) {
                 setTimeout(() => {
                     const party = document.createElement('div');
                     party.classList.add('flower');
-                    party.innerText = ['💝', '💜', '🌸', '✨', '🔥'][Math.floor(Math.random() * 5)];
+                    party.innerText = ['💝', '💜', '🌸', '✨', '🎉'][Math.floor(Math.random() * 5)];
                     party.style.left = Math.random() * 100 + 'vw';
                     party.style.fontSize = Math.random() * 30 + 20 + 'px';
                     party.style.animationDuration = '2s';
@@ -481,140 +586,103 @@
             }
         }
 
-        // Flappy Game Core Code Block
-        const container = document.getElementById('game-canvas-container');
-        const bubu = document.getElementById('player-bubu');
-        const gameOverScreen = document.getElementById('game-over-screen');
-        const scoreVal = document.getElementById('score-val');
-        const highScoreVal = document.getElementById('high-score-val');
-
-        let gameRunning = false;
-        let bubuY = 120;
-        let velocity = 0;
-        let gravity = 0.25;
-        let score = 0;
-        let highScore = 0;
-        let pipes = [];
-        let gameLoopInterval, pipeSpawnInterval;
-
-        function startGame() {
-            bubuY = 120;
-            velocity = 0;
-            score = 0;
-            scoreVal.innerText = score;
+        /* CANVAS ART PUZZLE LOGIC TRACKS */
+        const board = document.getElementById('puzzle-board');
+        const msg = document.getElementById('game-message');
+        let tiles = [0, 1, 2, 3, 4, 5, 6, 7, 8]; 
+        
+        function drawTileCanvas(canvasId, positionIndex) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 100; canvas.height = 100;
+            const ctx = canvas.getContext('2d');
             
-            document.querySelectorAll('.pipe').forEach(p => p.remove());
-            pipes = [];
-
-            gameOverScreen.style.display = 'none';
-            gameRunning = true;
-
-            gameLoopInterval = setInterval(updateGame, 20);
-            pipeSpawnInterval = setInterval(spawnPipe, 1800);
+            ctx.fillStyle = "#3b0764";
+            ctx.fillRect(0, 0, 100, 100);
+            
+            let row = Math.floor(positionIndex / 3);
+            let col = positionIndex % 3;
+            
+            ctx.save();
+            ctx.translate(-col * 33 + 33, -row * 33 + 33);
+            
+            ctx.fillStyle = "#ec4899";
+            ctx.beginPath();
+            ctx.moveTo(35, 30);
+            ctx.bezierCurveTo(35, 10, 10, 10, 10, 35);
+            ctx.bezierCurveTo(10, 60, 45, 80, 50, 90);
+            ctx.bezierCurveTo(55, 80, 90, 60, 90, 35);
+            ctx.bezierCurveTo(90, 10, 65, 10, 65, 30);
+            ctx.closePath();
+            ctx.fill();
+            
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "bold 14px sans-serif";
+            ctx.fillText("🐼 Bubu", 12, 40);
+            ctx.fillStyle = "#e9d5ff";
+            ctx.fillText("🐻 Dudu", 25, 58);
+            ctx.restore();
+            
+            ctx.strokeStyle = "rgba(192, 132, 252, 0.4)";
+            ctx.strokeRect(0, 0, 100, 100);
+            return canvas;
         }
 
-        function playerJump(event) {
-            event.stopPropagation();
-            if (!gameRunning) {
-                startGame();
-                return;
-            }
-            velocity = -5.5; 
-        }
-
-        function spawnPipe() {
-            const gap = 110; 
-            const minHeight = 30;
-            const maxHeight = 300 - gap - minHeight;
-            const topHeight = Math.floor(Math.random() * (maxHeight - minHeight + 1)) + minHeight;
-            const bottomHeight = 300 - gap - topHeight;
-
-            const topPipe = document.createElement('div');
-            topPipe.classList.add('pipe');
-            topPipe.style.height = topHeight + 'px';
-            topPipe.style.top = '0px';
-            topPipe.style.right = '-50px';
-            topPipe.innerText = '🐻';
-            container.appendChild(topPipe);
-
-            const bottomPipe = document.createElement('div');
-            bottomPipe.classList.add('pipe');
-            bottomPipe.style.height = bottomHeight + 'px';
-            bottomPipe.style.bottom = '0px';
-            bottomPipe.style.right = '-50px';
-            bottomPipe.innerText = '💜';
-            container.appendChild(bottomPipe);
-
-            pipes.push({
-                x: container.clientWidth,
-                topPipe: topPipe,
-                bottomPipe: bottomPipe,
-                passed: false
+        function renderPuzzle() {
+            board.innerHTML = '';
+            tiles.forEach((tile, index) => {
+                const piece = document.createElement('div');
+                piece.classList.add('puzzle-piece');
+                if (tile === 8) {
+                    piece.classList.add('empty');
+                } else {
+                    const canvasElement = drawTileCanvas(tile, tile);
+                    piece.appendChild(canvasElement);
+                    piece.onclick = () => moveTile(index);
+                }
+                board.appendChild(piece);
             });
+            checkWin();
         }
 
-        function updateGame() {
-            velocity += gravity;
-            bubuY += velocity;
-            bubu.style.top = bubuY + 'px';
+        function moveTile(index) {
+            const emptyIndex = tiles.indexOf(8);
+            const validMoves = [index - 1, index + 1, index - 3, index + 3];
+            if (index % 3 === 0 && emptyIndex === index - 1) return;
+            if (index % 3 === 2 && emptyIndex === index + 1) return;
 
-            if (velocity < 0) {
-                bubu.style.transform = 'rotate(-15deg)';
+            if (validMoves.includes(emptyIndex)) {
+                tiles[tiles.indexOf(8)] = tiles[index];
+                tiles[index] = 8;
+                renderPuzzle();
+            }
+        }
+
+        function checkWin() {
+            const win = tiles.every((val, index) => val === index);
+            if (win) {
+                msg.innerText = "Wow! Nabuo mo ang Puso natin! Bati na tayo ha? 🥰❤️";
             } else {
-                bubu.style.transform = 'rotate(15deg)';
-            }
-
-            if (bubuY < 0 || bubuY > 265) {
-                endGame();
-                return;
-            }
-
-            for (let i = pipes.length - 1; i >= 0; i--) {
-                let p = pipes[i];
-                p.x -= 2.5; 
-
-                p.topPipe.style.left = p.x + 'px';
-                p.bottomPipe.style.left = p.x + 'px';
-
-                let bubuRect = { left: 50, right: 85, top: bubuY, bottom: bubuY + 35 };
-                let pipeWidth = 50;
-                let topPipeHeight = parseInt(p.topPipe.style.height);
-
-                if (p.x < bubuRect.right && p.x + pipeWidth > bubuRect.left) {
-                    if (bubuRect.top < topPipeHeight || bubuRect.bottom > (300 - parseInt(p.bottomPipe.style.height))) {
-                        endGame();
-                        return;
-                    }
-                }
-
-                if (!p.passed && p.x + pipeWidth < 50) {
-                    p.passed = true;
-                    score++;
-                    scoreVal.innerText = score;
-                    if (score > highScore) {
-                        highScore = score;
-                        highScoreVal.innerText = highScore;
-                    }
-                }
-
-                if (p.x < -60) {
-                    p.topPipe.remove();
-                    p.bottomPipe.remove();
-                    pipes.splice(i, 1);
-                }
+                msg.innerText = "";
             }
         }
 
-        function endGame() {
-            gameRunning = false;
-            clearInterval(gameLoopInterval);
-            clearInterval(pipeSpawnInterval);
-            
-            gameOverScreen.innerHTML = `<p style="font-size: 1.5rem; font-weight: bold; color: #ef4444; margin-bottom: 5px;">Game Over! 💔</p>
-                                        <p style="font-size: 1rem; color: #e4e4e7; margin-bottom: 12px;">Score mo: ${score} (Bawi uli, bubu!)</p>
-                                        <button class="witty-btn" style="padding: 6px 14px;">Laro Ulit 🔁</button>`;
-            gameOverScreen.style.display = 'flex';
+        function resetPuzzle() {
+            for (let i = 0; i < 30; i++) {
+                const emptyIndex = tiles.indexOf(8);
+                let possibleMoves = [];
+                if (emptyIndex % 3 > 0) possibleMoves.push(emptyIndex - 1);
+                if (emptyIndex % 3 < 2) possibleMoves.push(emptyIndex + 1);
+                if (emptyIndex > 2) possibleMoves.push(emptyIndex - 3);
+                if (emptyIndex < 6) possibleMoves.push(emptyIndex + 3);
+                
+                let randomMove = possibleMoves[Math.floor(Math.random() * possibleMoves.length)];
+                tiles[emptyIndex] = tiles[randomMove];
+                tiles[randomMove] = 8;
+            }
+            renderPuzzle();
         }
+
+        resetPuzzle();
     </script>
 </body>
 </html>
